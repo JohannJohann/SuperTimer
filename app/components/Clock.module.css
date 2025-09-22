@@ -1,0 +1,82 @@
+.clockContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  padding: 2rem 0;
+}
+
+.clock {
+  display: flex;
+  align-items: baseline;
+  margin: 0;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.timeMain {
+  font-size: 6rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+}
+
+.timeSeconds {
+  font-size: 3rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+}
+
+.ringing {
+  animation: alarmRing 10s ease-in-out;
+}
+
+@keyframes alarmRing {
+  0%, 100% {
+    color: white;
+    transform: scale(1);
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    color: #ff4444;
+    transform: scale(1.1);
+    text-shadow:
+      0 0 10px #ff4444,
+      0 0 20px #ff4444,
+      0 0 30px #ff4444,
+      0 4px 8px rgba(0, 0, 0, 0.3);
+  }
+  20%, 40%, 60%, 80% {
+    color: #ff6666;
+    transform: scale(1.05);
+    text-shadow:
+      0 0 5px #ff6666,
+      0 0 15px #ff6666,
+      0 0 25px #ff6666,
+      0 4px 8px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.label {
+  font-size: 1.2rem;
+  margin-top: 1rem;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+@media (max-width: 768px) {
+  .timeMain {
+    font-size: 4rem;
+  }
+  
+  .timeSeconds {
+    font-size: 2rem;
+  }
+  
+  .label {
+    font-size: 1rem;
+  }
+}
